@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LevelTheme.gd" id="1_theme_script"]
+
+[resource]
+script = ExtResource("1_theme_script")
+theme_name = "Asma Vadiler"
+background_color = Color(0.36, 0.44, 0.58, 1)
+floor_color = Color(0.26, 0.24, 0.30, 1)
+canvas_modulate_initial = Color(0.92, 0.82, 0.84, 1)
+canvas_modulate_progress = Color(0.98, 0.86, 0.80, 1)
+canvas_modulate_solved = Color(1.0, 0.92, 0.84, 1)
+light_color = Color(1.0, 0.56, 0.44, 1)
+light_energy = 1.35
+particle_color = Color(1.0, 0.76, 0.66, 0.75)
+particle_gravity = Vector2(32, -16)
+particle_amount = 52
+kalimba_root_hz = 659.25

@@ -1,0 +1,14 @@
+# Godot 4
+.godot/
+*.import
+
+# macOS
+.DS_Store
+
+# Godot iOS export binaries & archives (exceed GitHub 100MB limit)
+ios/*.xcarchive/
+ios/*.ipa
+ios/*.pck
+ios/*.xcframework/
+ios/nilto/dylibs/
+ios/Packaging.log

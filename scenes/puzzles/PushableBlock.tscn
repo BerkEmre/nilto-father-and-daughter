@@ -1,0 +1,38 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/PushableBlock.gd" id="1_block_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_block"]
+size = Vector2(56, 56)
+
+[node name="PushableBlock" type="CharacterBody2D"]
+collision_layer = 8
+collision_mask = 25
+script = ExtResource("1_block_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -28)
+shape = SubResource("RectangleShape2D_block")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="GrabGlow" type="Polygon2D" parent="Visuals"]
+visible = false
+color = Color(0.95, 0.78, 0.42, 0.35)
+polygon = PackedVector2Array(-31, -54, -26, -59, 26, -59, 31, -54, 31, 0, -31, 0)
+
+[node name="BaseStone" type="Polygon2D" parent="Visuals"]
+color = Color(0.28, 0.27, 0.31, 1)
+polygon = PackedVector2Array(-28, -51, -23, -56, 23, -56, 28, -51, 28, 0, -28, 0)
+
+[node name="InnerCarving" type="Polygon2D" parent="Visuals"]
+color = Color(0.2, 0.19, 0.23, 1)
+polygon = PackedVector2Array(-20, -46, 20, -46, 20, -8, -20, -8)
+
+[node name="RuneBand" type="Polygon2D" parent="Visuals"]
+color = Color(0.42, 0.39, 0.44, 0.55)
+polygon = PackedVector2Array(-14, -31, 14, -31, 14, -25, -14, -25)
+
+[node name="TopHighlight" type="Polygon2D" parent="Visuals"]
+color = Color(0.46, 0.48, 0.52, 0.45)
+polygon = PackedVector2Array(-23, -56, 23, -56, 27, -51, -27, -51)

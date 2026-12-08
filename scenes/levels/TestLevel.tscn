@@ -1,0 +1,100 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/TestLevel.gd" id="1_level_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerFather.tscn" id="2_father"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerDaughter.tscn" id="3_daughter"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/PushableBlock.tscn" id="4_block"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/PressurePlate.tscn" id="5_plate"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/Gate.tscn" id="6_gate"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/NarrowGap.tscn" id="7_gap"]
+[ext_resource type="Script" path="res://scripts/systems/PartyController.gd" id="8_party"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MobileHUD.tscn" id="9_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1800, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[node name="TestLevel" type="Node2D"]
+script = ExtResource("1_level_script")
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 1700.0
+offset_bottom = 800.0
+color = Color(0.09, 0.1, 0.13, 1)
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+position = Vector2(640, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor"]
+offset_left = -900.0
+offset_top = -32.0
+offset_right = 900.0
+offset_bottom = 32.0
+color = Color(0.16, 0.17, 0.21, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1300, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="PlayerDaughter" parent="." instance=ExtResource("3_daughter")]
+position = Vector2(100, 500)
+
+[node name="PlayerFather" parent="." instance=ExtResource("2_father")]
+position = Vector2(190, 500)
+
+[node name="PushableBlock" parent="." instance=ExtResource("4_block")]
+position = Vector2(330, 500)
+
+[node name="HeavyPlate" parent="." instance=ExtResource("5_plate")]
+position = Vector2(510, 500)
+required_weight = 1.5
+
+[node name="Gate1" parent="." instance=ExtResource("6_gate")]
+position = Vector2(670, 500)
+
+[node name="NarrowGap" parent="." instance=ExtResource("7_gap")]
+position = Vector2(850, 500)
+
+[node name="LightPlate" parent="." instance=ExtResource("5_plate")]
+position = Vector2(1010, 500)
+required_weight = 0.5
+stays_pressed = true
+
+[node name="Gate2" parent="." instance=ExtResource("6_gate")]
+position = Vector2(1150, 500)
+
+[node name="PartyController" type="Node" parent="." node_paths=PackedStringArray("father", "daughter")]
+script = ExtResource("8_party")
+father = NodePath("../PlayerFather")
+daughter = NodePath("../PlayerDaughter")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(190, 440)
+
+[node name="MobileHUD" parent="." node_paths=PackedStringArray("party_controller") instance=ExtResource("9_hud")]
+party_controller = NodePath("../PartyController")
+
+[connection signal="pressed" from="HeavyPlate" to="Gate1" method="open"]
+[connection signal="released" from="HeavyPlate" to="Gate1" method="close"]
+[connection signal="pressed" from="LightPlate" to="Gate2" method="open"]

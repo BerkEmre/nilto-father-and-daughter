@@ -1,0 +1,164 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/PuzzleLevelBase.gd" id="1_base_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerFather.tscn" id="2_father"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerDaughter.tscn" id="3_daughter"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/NarrowGap.tscn" id="4_gap"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/PressurePlate.tscn" id="5_plate"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ExitZone.tscn" id="6_exit"]
+[ext_resource type="Script" path="res://scripts/systems/PartyController.gd" id="7_party"]
+[ext_resource type="Script" path="res://scripts/systems/UndoManager.gd" id="8_undo"]
+[ext_resource type="Script" path="res://scripts/systems/AtmosphereController.gd" id="9_atmo"]
+[ext_resource type="Script" path="res://scripts/systems/SoundController.gd" id="10_sound"]
+[ext_resource type="Resource" path="res://resources/themes/MorningMist.tres" id="11_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="12_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[sub_resource type="Gradient" id="Gradient_radial_light"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_radial_light"]
+gradient = SubResource("Gradient_radial_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_UpperDividerWall"]
+size = Vector2(80.0, 448.0)
+[node name="Level_02" type="Node2D"]
+script = ExtResource("1_base_script")
+level_id = 2
+level_title = "Küçük Geçit"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 1600.0
+offset_bottom = 800.0
+
+[node name="SceneryBackdrop" type="Node2D" parent="."]
+z_index = -5
+
+[node name="DistantHills" type="Polygon2D" parent="SceneryBackdrop"]
+color = Color(0.16, 0.2, 0.26, 0.55)
+polygon = PackedVector2Array(-300, 500, -100, 340, 180, 410, 450, 290, 760, 380, 1080, 270, 1420, 390, 1600, 500)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="."]
+position = Vector2(600, 320)
+amount = 38
+lifetime = 6.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(650, 260)
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+position = Vector2(600, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor"]
+offset_left = -800.0
+offset_top = -32.0
+offset_right = 800.0
+offset_bottom = 32.0
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1180, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="UpperDividerWall" type="StaticBody2D" parent="World"]
+position = Vector2(520.0, 124.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/UpperDividerWall"]
+shape = SubResource("RectangleShape2D_UpperDividerWall")
+
+[node name="WallRect" type="ColorRect" parent="World/UpperDividerWall"]
+offset_left = -40.0
+offset_top = -224.0
+offset_right = 40.0
+offset_bottom = 224.0
+color = Color(0.14, 0.16, 0.21, 1)
+
+[node name="PlayerDaughter" parent="." instance=ExtResource("3_daughter")]
+position = Vector2(120, 500)
+
+[node name="PlayerFather" parent="." instance=ExtResource("2_father")]
+position = Vector2(210, 500)
+
+[node name="NarrowGap" parent="." instance=ExtResource("4_gap")]
+position = Vector2(520, 500)
+
+[node name="LightPlate" parent="." instance=ExtResource("5_plate")]
+position = Vector2(730, 500)
+required_weight = 0.5
+stays_pressed = true
+
+[node name="ExitZone" parent="." instance=ExtResource("6_exit")]
+position = Vector2(980, 500)
+
+[node name="CharacterLight" type="PointLight2D" parent="."]
+position = Vector2(210, 448)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.25
+
+[node name="ExitLight" type="PointLight2D" parent="."]
+position = Vector2(980, 440)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.8
+
+[node name="PartyController" type="Node" parent="." node_paths=PackedStringArray("father", "daughter")]
+script = ExtResource("7_party")
+father = NodePath("../PlayerFather")
+daughter = NodePath("../PlayerDaughter")
+
+[node name="UndoManager" type="Node" parent="."]
+script = ExtResource("8_undo")
+
+[node name="AtmosphereController" type="Node" parent="." node_paths=PackedStringArray("canvas_modulate", "background_rect", "floor_rect", "ambient_particles", "exit_light", "character_light")]
+script = ExtResource("9_atmo")
+theme = ExtResource("11_theme")
+canvas_modulate = NodePath("../CanvasModulate")
+background_rect = NodePath("../Background")
+floor_rect = NodePath("../World/Floor/FloorRect")
+ambient_particles = NodePath("../AmbientParticles")
+exit_light = NodePath("../ExitLight")
+character_light = NodePath("../CharacterLight")
+
+[node name="SoundController" type="Node" parent="."]
+script = ExtResource("10_sound")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(210, 440)
+
+[node name="GameHUD" parent="." node_paths=PackedStringArray("party_controller") instance=ExtResource("12_hud")]
+party_controller = NodePath("../PartyController")
+
+[connection signal="pressed" from="LightPlate" to="NarrowGap" method="open_for_all"]

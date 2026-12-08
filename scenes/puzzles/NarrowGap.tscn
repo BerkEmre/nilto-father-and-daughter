@@ -1,0 +1,58 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/NarrowGap.gd" id="1_gap_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_barrier"]
+size = Vector2(80, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_detect"]
+size = Vector2(112, 96)
+
+[node name="NarrowGap" type="Node2D"]
+script = ExtResource("1_gap_script")
+
+[node name="ArchCeiling" type="Node2D" parent="."]
+
+[node name="ArchStone" type="Polygon2D" parent="ArchCeiling"]
+color = Color(0.16, 0.17, 0.22, 1)
+polygon = PackedVector2Array(-42, -154, 42, -154, 42, -56, 26, -56, 16, -64, -16, -64, -26, -56, -42, -56)
+
+[node name="ArchHighlight" type="Polygon2D" parent="ArchCeiling"]
+color = Color(0.28, 0.3, 0.38, 0.45)
+polygon = PackedVector2Array(-40, -152, 40, -152, 40, -138, -40, -138)
+
+[node name="ArchCarving" type="Polygon2D" parent="ArchCeiling"]
+color = Color(0.11, 0.12, 0.16, 1)
+polygon = PackedVector2Array(-26, -124, 26, -124, 22, -84, -22, -84)
+
+[node name="VineLeft" type="Polygon2D" parent="ArchCeiling"]
+color = Color(0.22, 0.32, 0.27, 0.85)
+polygon = PackedVector2Array(-34, -56, -28, -56, -30, -38, -33, -44)
+
+[node name="VineRight" type="Polygon2D" parent="ArchCeiling"]
+color = Color(0.22, 0.32, 0.27, 0.85)
+polygon = PackedVector2Array(28, -56, 35, -56, 32, -41, 29, -46)
+
+[node name="FatherBarrier" type="StaticBody2D" parent="."]
+collision_layer = 16
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FatherBarrier"]
+position = Vector2(0, -104)
+shape = SubResource("RectangleShape2D_barrier")
+
+[node name="DetectionArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 6
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionArea"]
+position = Vector2(0, -48)
+shape = SubResource("RectangleShape2D_detect")
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -80.0
+offset_top = -180.0
+offset_right = 80.0
+offset_bottom = -156.0
+text = "Dar Geçit"
+horizontal_alignment = 1

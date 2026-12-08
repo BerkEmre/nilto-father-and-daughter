@@ -1,0 +1,72 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/ChapterIntroOutro.gd" id="1_intro_outro"]
+
+[node name="ChapterIntroOutro" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_intro_outro")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.11, 0.94)
+
+[node name="Center" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/Center"]
+custom_minimum_size = Vector2(760, 0)
+layout_mode = 2
+theme_override_constants/separation = 22
+alignment = 1
+
+[node name="BadgeLabel" type="Label" parent="Root/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "BÖLÜM I"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "İlk Işığın İzinde"
+horizontal_alignment = 1
+
+[node name="QuoteLabel" type="Label" parent="Root/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = ""
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="DialogueVBox" type="VBoxContainer" parent="Root/Center/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HintLabel" type="Label" parent="Root/Center/VBox"]
+modulate = Color(0.72, 0.76, 0.84, 0.65)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Devam etmek için dokunun"
+horizontal_alignment = 1

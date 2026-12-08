@@ -1,0 +1,45 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mechanics/WindTurbine.gd" id="1_wt_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wt"]
+size = Vector2(64, 80)
+
+[node name="WindTurbine" type="Area2D"]
+collision_layer = 32
+collision_mask = 6
+script = ExtResource("1_wt_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -40)
+shape = SubResource("RectangleShape2D_wt")
+
+[node name="Mast" type="Polygon2D" parent="."]
+color = Color(0.28, 0.30, 0.38, 1)
+polygon = PackedVector2Array(-6, 0, 6, 0, 4, -64, -4, -64)
+
+[node name="BladesPivot" type="Node2D" parent="."]
+position = Vector2(0, -64)
+
+[node name="Blade1" type="Polygon2D" parent="BladesPivot"]
+color = Color(0.96, 0.86, 0.72, 0.92)
+polygon = PackedVector2Array(-4, 0, 4, 0, 10, -34, -2, -34)
+
+[node name="Blade2" type="Polygon2D" parent="BladesPivot"]
+rotation = 2.0944
+color = Color(0.96, 0.86, 0.72, 0.92)
+polygon = PackedVector2Array(-4, 0, 4, 0, 10, -34, -2, -34)
+
+[node name="Blade3" type="Polygon2D" parent="BladesPivot"]
+rotation = 4.18879
+color = Color(0.96, 0.86, 0.72, 0.92)
+polygon = PackedVector2Array(-4, 0, 4, 0, 10, -34, -2, -34)
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -120.0
+offset_right = 56.0
+offset_bottom = -102.0
+theme_override_font_sizes/font_size = 11
+text = "Rüzgar Yelkeni"
+horizontal_alignment = 1

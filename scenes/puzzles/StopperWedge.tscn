@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/StopperWedge.gd" id="1_wedge_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wedge"]
+size = Vector2(24, 24)
+
+[node name="StopperWedge" type="Node2D"]
+script = ExtResource("1_wedge_script")
+
+[node name="WedgeBody" type="StaticBody2D" parent="."]
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WedgeBody"]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_wedge")
+
+[node name="WedgeVisual" type="Polygon2D" parent="WedgeBody"]
+color = Color(0.82, 0.88, 0.96, 1)
+polygon = PackedVector2Array(-14, 0, 14, 0, 8, -22, -8, -22)

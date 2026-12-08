@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LevelTheme.gd" id="1_theme_script"]
+
+[resource]
+script = ExtResource("1_theme_script")
+theme_name = "Alacakaranlık"
+background_color = Color(0.08, 0.08, 0.14, 1)
+floor_color = Color(0.14, 0.14, 0.21, 1)
+canvas_modulate_initial = Color(0.6, 0.62, 0.78, 1)
+canvas_modulate_progress = Color(0.78, 0.78, 0.9, 1)
+canvas_modulate_solved = Color(0.96, 0.92, 0.98, 1)
+light_color = Color(0.96, 0.76, 0.54, 1)
+light_energy = 1.35
+particle_color = Color(0.98, 0.84, 0.56, 0.55)
+particle_gravity = Vector2(4, -10)
+particle_amount = 38
+kalimba_root_hz = 440.0

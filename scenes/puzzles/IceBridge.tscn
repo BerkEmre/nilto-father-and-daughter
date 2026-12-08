@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/IceBridge.gd" id="1_iceb_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_iceb"]
+size = Vector2(180, 20)
+
+[node name="IceBridge" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_iceb_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_iceb")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.45, 0.62, 0.78, 0.22)
+polygon = PackedVector2Array(-90, 0, 90, 0, 84, 20, -84, 20)
+
+[node name="TimerBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -45.0
+offset_top = 26.0
+offset_right = 45.0
+offset_bottom = 36.0
+show_percentage = false

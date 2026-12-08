@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mechanics/ShadowBridge.gd" id="1_sbridge_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbridge"]
+size = Vector2(180, 20)
+
+[node name="ShadowBridge" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_sbridge_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_sbridge")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.24, 0.22, 0.42, 0.94)
+polygon = PackedVector2Array(-90, 0, 90, 0, 84, 20, -84, 20)
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -70.0
+offset_top = 24.0
+offset_right = 70.0
+offset_bottom = 42.0
+theme_override_font_sizes/font_size = 11
+text = "Gölge Köprü (Katı)"
+horizontal_alignment = 1

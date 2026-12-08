@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/Stalactite.gd" id="1_stal_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_stal"]
+size = Vector2(56, 36)
+
+[node name="Stalactite" type="Node2D"]
+script = ExtResource("1_stal_script")
+
+[node name="StalactiteBody" type="StaticBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StalactiteBody"]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_stal")
+
+[node name="Stone" type="Polygon2D" parent="StalactiteBody"]
+color = Color(0.24, 0.22, 0.29, 1)
+polygon = PackedVector2Array(-28, -36, 28, -36, 20, -10, 0, 0, -20, -10)
+
+[node name="Highlight" type="Polygon2D" parent="StalactiteBody"]
+color = Color(0.45, 0.42, 0.54, 0.5)
+polygon = PackedVector2Array(-24, -36, 24, -36, 18, -24, -18, -24)

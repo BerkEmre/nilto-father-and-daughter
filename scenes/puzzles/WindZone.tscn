@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/WindZone.gd" id="1_wind_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wind"]
+size = Vector2(340, 180)
+
+[node name="WindZone" type="Area2D"]
+collision_layer = 32
+collision_mask = 14
+script = ExtResource("1_wind_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -90)
+shape = SubResource("RectangleShape2D_wind")
+
+[node name="WindTint" type="Polygon2D" parent="."]
+color = Color(0.54, 0.68, 0.86, 0.1)
+polygon = PackedVector2Array(-170, -180, 170, -180, 170, 0, -170, 0)
+
+[node name="WindParticles" type="CPUParticles2D" parent="."]
+position = Vector2(120, -90)
+amount = 28
+lifetime = 1.4
+preprocess = 1.0
+emission_shape = 3
+emission_rect_extents = Vector2(40, 76)
+gravity = Vector2(-260, 0)
+scale_amount_min = 2.0
+scale_amount_max = 3.5
+color = Color(0.78, 0.88, 0.98, 0.55)
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -208.0
+offset_right = 90.0
+offset_bottom = -184.0
+text = "Rüzgar Alanı"
+horizontal_alignment = 1

@@ -1,0 +1,171 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/PuzzleLevelBase.gd" id="1_base_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerFather.tscn" id="2_father"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerDaughter.tscn" id="3_daughter"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/Mechanism.tscn" id="4_mech"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/MovablePlatform.tscn" id="5_platform"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ExitZone.tscn" id="6_exit"]
+[ext_resource type="Script" path="res://scripts/systems/PartyController.gd" id="7_party"]
+[ext_resource type="Script" path="res://scripts/systems/UndoManager.gd" id="8_undo"]
+[ext_resource type="Script" path="res://scripts/systems/AtmosphereController.gd" id="9_atmo"]
+[ext_resource type="Script" path="res://scripts/systems/SoundController.gd" id="10_sound"]
+[ext_resource type="Resource" path="res://resources/themes/MorningMist.tres" id="11_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="12_hud"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_left"]
+size = Vector2(720, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ledge_right"]
+size = Vector2(680, 184)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[sub_resource type="Gradient" id="Gradient_radial_light"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_radial_light"]
+gradient = SubResource("Gradient_radial_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Level_04" type="Node2D"]
+script = ExtResource("1_base_script")
+level_id = 4
+level_title = "Omuzlarımda"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 1600.0
+offset_bottom = 800.0
+
+[node name="SceneryBackdrop" type="Node2D" parent="."]
+z_index = -5
+
+[node name="DistantHills" type="Polygon2D" parent="SceneryBackdrop"]
+color = Color(0.16, 0.2, 0.26, 0.55)
+polygon = PackedVector2Array(-300, 500, -80, 340, 200, 400, 480, 290, 780, 360, 1100, 270, 1450, 380, 1600, 500)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="."]
+position = Vector2(600, 320)
+amount = 38
+lifetime = 6.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(650, 260)
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+position = Vector2(160, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("RectangleShape2D_floor_left")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor"]
+offset_left = -360.0
+offset_top = -32.0
+offset_right = 360.0
+offset_bottom = 32.0
+
+[node name="RightLedge" type="StaticBody2D" parent="World"]
+position = Vector2(1020, 472)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightLedge"]
+shape = SubResource("RectangleShape2D_ledge_right")
+
+[node name="LedgeRect" type="ColorRect" parent="World/RightLedge"]
+offset_left = -340.0
+offset_top = -92.0
+offset_right = 340.0
+offset_bottom = 92.0
+color = Color(0.18, 0.21, 0.27, 1)
+
+[node name="LeverPillar" type="ColorRect" parent="World"]
+offset_left = 304.0
+offset_top = 340.0
+offset_right = 344.0
+offset_bottom = 500.0
+color = Color(0.16, 0.19, 0.25, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1260, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="PlayerDaughter" parent="." instance=ExtResource("3_daughter")]
+position = Vector2(110, 500)
+
+[node name="PlayerFather" parent="." instance=ExtResource("2_father")]
+position = Vector2(190, 500)
+
+[node name="HighMechanism" parent="." instance=ExtResource("4_mech")]
+position = Vector2(324, 388)
+
+[node name="BridgePlatform" parent="." instance=ExtResource("5_platform")]
+position = Vector2(590, 250)
+activated_offset = Vector2(0, 190)
+platform_size = Vector2(160, 24)
+
+[node name="ExitZone" parent="." instance=ExtResource("6_exit")]
+position = Vector2(1040, 380)
+
+[node name="CharacterLight" type="PointLight2D" parent="."]
+position = Vector2(190, 448)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.25
+
+[node name="ExitLight" type="PointLight2D" parent="."]
+position = Vector2(1040, 320)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.8
+
+[node name="PartyController" type="Node" parent="." node_paths=PackedStringArray("father", "daughter")]
+script = ExtResource("7_party")
+father = NodePath("../PlayerFather")
+daughter = NodePath("../PlayerDaughter")
+
+[node name="UndoManager" type="Node" parent="."]
+script = ExtResource("8_undo")
+
+[node name="AtmosphereController" type="Node" parent="." node_paths=PackedStringArray("canvas_modulate", "background_rect", "floor_rect", "ambient_particles", "exit_light", "character_light")]
+script = ExtResource("9_atmo")
+theme = ExtResource("11_theme")
+canvas_modulate = NodePath("../CanvasModulate")
+background_rect = NodePath("../Background")
+floor_rect = NodePath("../World/Floor/FloorRect")
+ambient_particles = NodePath("../AmbientParticles")
+exit_light = NodePath("../ExitLight")
+character_light = NodePath("../CharacterLight")
+
+[node name="SoundController" type="Node" parent="."]
+script = ExtResource("10_sound")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(190, 440)
+
+[node name="GameHUD" parent="." node_paths=PackedStringArray("party_controller") instance=ExtResource("12_hud")]
+party_controller = NodePath("../PartyController")
+
+[connection signal="activated" from="HighMechanism" to="BridgePlatform" method="activate"]

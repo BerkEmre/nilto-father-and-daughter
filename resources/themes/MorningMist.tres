@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LevelTheme.gd" id="1_theme_script"]
+
+[resource]
+script = ExtResource("1_theme_script")
+theme_name = "Sabah Sisi"
+background_color = Color(0.14, 0.18, 0.23, 1)
+floor_color = Color(0.2, 0.24, 0.29, 1)
+canvas_modulate_initial = Color(0.7, 0.78, 0.86, 1)
+canvas_modulate_progress = Color(0.86, 0.9, 0.94, 1)
+canvas_modulate_solved = Color(1, 0.96, 0.92, 1)
+light_color = Color(0.95, 0.9, 0.82, 1)
+light_energy = 1.05
+particle_color = Color(0.86, 0.92, 0.96, 0.35)
+particle_gravity = Vector2(12, -5)
+particle_amount = 42
+kalimba_root_hz = 523.25

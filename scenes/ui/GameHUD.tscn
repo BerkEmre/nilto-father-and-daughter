@@ -1,0 +1,298 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/GameHUD.gd" id="1_gamehud_script"]
+[ext_resource type="PackedScene" path="res://scenes/ui/DialogueOverlay.tscn" id="2_dialogue_overlay"]
+
+[node name="GameHUD" type="CanvasLayer"]
+process_mode = 3
+script = ExtResource("1_gamehud_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 340.0
+offset_bottom = 78.0
+
+[node name="LevelTitleLabel" type="Label" parent="Root/TopLeft"]
+layout_mode = 2
+text = "Bölüm 1"
+
+[node name="ActiveLabel" type="Label" parent="Root/TopLeft"]
+modulate = Color(0.92, 0.86, 0.72, 0.9)
+layout_mode = 2
+text = "Aktif: Baba"
+
+[node name="TopRight" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -210.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 72.0
+grow_horizontal = 0
+theme_override_constants/separation = 10
+
+[node name="UndoButton" type="Button" parent="Root/TopRight"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+focus_mode = 0
+text = "↺"
+
+[node name="RestartButton" type="Button" parent="Root/TopRight"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+focus_mode = 0
+text = "↻"
+
+[node name="LevelsButton" type="Button" parent="Root/TopRight"]
+visible = false
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+focus_mode = 0
+text = "⊞"
+
+[node name="MenuButton" type="Button" parent="Root/TopRight"]
+visible = false
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+focus_mode = 0
+text = "⌂"
+
+[node name="PauseButton" type="Button" parent="Root/TopRight"]
+custom_minimum_size = Vector2(54, 54)
+layout_mode = 2
+focus_mode = 0
+text = "⏸"
+
+[node name="TutorialPanel" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 74.0
+offset_right = 260.0
+offset_bottom = 128.0
+grow_horizontal = 2
+
+[node name="TutorialLabel" type="Label" parent="Root/TutorialPanel"]
+layout_mode = 2
+text = "İpucu"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="BottomLeft" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -112.0
+offset_right = 228.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="LeftButton" type="Button" parent="Root/BottomLeft"]
+custom_minimum_size = Vector2(88, 84)
+layout_mode = 2
+focus_mode = 0
+text = "◀"
+
+[node name="RightButton" type="Button" parent="Root/BottomLeft"]
+custom_minimum_size = Vector2(88, 84)
+layout_mode = 2
+focus_mode = 0
+text = "▶"
+
+[node name="BottomRight" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -348.0
+offset_top = -112.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="SwitchButton" type="Button" parent="Root/BottomRight"]
+custom_minimum_size = Vector2(96, 84)
+layout_mode = 2
+focus_mode = 0
+text = "⇄"
+
+[node name="InteractButton" type="Button" parent="Root/BottomRight"]
+custom_minimum_size = Vector2(96, 84)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "✋"
+
+[node name="JumpButton" type="Button" parent="Root/BottomRight"]
+custom_minimum_size = Vector2(88, 84)
+layout_mode = 2
+focus_mode = 0
+text = "▲"
+
+[node name="DialogueOverlay" parent="Root" instance=ExtResource("2_dialogue_overlay")]
+layout_mode = 1
+
+[node name="CompletionPanel" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.0
+offset_top = -84.0
+offset_right = 210.0
+offset_bottom = 84.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/CompletionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/CompletionPanel/VBox"]
+layout_mode = 2
+text = "Bölüm Tamamlandı!
+Baba ve Kız birlikte çıkışa ulaştı."
+horizontal_alignment = 1
+
+[node name="Buttons" type="HBoxContainer" parent="Root/CompletionPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="NextButton" type="Button" parent="Root/CompletionPanel/VBox/Buttons"]
+custom_minimum_size = Vector2(84, 64)
+layout_mode = 2
+focus_mode = 0
+text = "⏭"
+
+[node name="SelectButton" type="Button" parent="Root/CompletionPanel/VBox/Buttons"]
+custom_minimum_size = Vector2(84, 64)
+layout_mode = 2
+focus_mode = 0
+text = "⊞"
+
+[node name="ReplayButton" type="Button" parent="Root/CompletionPanel/VBox/Buttons"]
+custom_minimum_size = Vector2(84, 64)
+layout_mode = 2
+focus_mode = 0
+text = "↻"
+
+[node name="FinishMenuButton" type="Button" parent="Root/CompletionPanel/VBox/Buttons"]
+custom_minimum_size = Vector2(84, 64)
+layout_mode = 2
+focus_mode = 0
+text = "🏠"
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.1, 0.65)
+
+[node name="PausePanel" type="PanelContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -190.0
+offset_top = -125.0
+offset_right = 190.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Margin" type="MarginContainer" parent="PauseOverlay/PausePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="PauseOverlay/PausePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="PauseOverlay/PausePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Duraklatıldı"
+horizontal_alignment = 1
+
+[node name="ButtonsGrid" type="HBoxContainer" parent="PauseOverlay/PausePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/PausePanel/Margin/VBox/ButtonsGrid"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+focus_mode = 0
+text = "▶"
+
+[node name="PauseRestartButton" type="Button" parent="PauseOverlay/PausePanel/Margin/VBox/ButtonsGrid"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+focus_mode = 0
+text = "↻"
+
+[node name="PauseLevelsButton" type="Button" parent="PauseOverlay/PausePanel/Margin/VBox/ButtonsGrid"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+focus_mode = 0
+text = "⊞"
+
+[node name="PauseMenuButton" type="Button" parent="PauseOverlay/PausePanel/Margin/VBox/ButtonsGrid"]
+custom_minimum_size = Vector2(74, 74)
+layout_mode = 2
+focus_mode = 0
+text = "⌂"
+
+[node name="AudioRow" type="HBoxContainer" parent="PauseOverlay/PausePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PauseMusicButton" type="Button" parent="PauseOverlay/PausePanel/Margin/VBox/AudioRow"]
+custom_minimum_size = Vector2(158, 46)
+layout_mode = 2
+focus_mode = 0
+
+[node name="PauseSfxButton" type="Button" parent="PauseOverlay/PausePanel/Margin/VBox/AudioRow"]
+custom_minimum_size = Vector2(158, 46)
+layout_mode = 2
+focus_mode = 0

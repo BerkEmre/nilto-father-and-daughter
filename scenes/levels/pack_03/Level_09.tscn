@@ -1,0 +1,185 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/PuzzleLevelBase.gd" id="base"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerFather.tscn" id="father"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerDaughter.tscn" id="daughter"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ExitZone.tscn" id="exit"]
+[ext_resource type="Script" path="res://scripts/systems/PartyController.gd" id="party"]
+[ext_resource type="Script" path="res://scripts/systems/UndoManager.gd" id="undo"]
+[ext_resource type="Script" path="res://scripts/systems/AtmosphereController.gd" id="atmo"]
+[ext_resource type="Script" path="res://scripts/systems/SoundController.gd" id="sound"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="hud"]
+[ext_resource type="PackedScene" path="res://scenes/mechanics/UpdraftCurrent.tscn" id="updraft"]
+[ext_resource type="PackedScene" path="res://scenes/mechanics/WindTurbine.tscn" id="turbine"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/Gate.tscn" id="gate"]
+[ext_resource type="Resource" path="res://resources/themes/OldWindmills.tres" id="theme"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor"]
+size = Vector2(1600, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_side"]
+size = Vector2(600, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(200, 24)
+
+[sub_resource type="Gradient" id="Gradient_radial_light"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_radial_light"]
+gradient = SubResource("Gradient_radial_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_UpperWall_Gate"]
+size = Vector2(24.0, 480.0)
+[node name="Pack03_Level_09" type="Node2D"]
+script = ExtResource("base")
+level_id = 54
+level_title = "Dönen Kanatlar"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 1800.0
+offset_bottom = 800.0
+
+[node name="SceneryBackdrop" type="Node2D" parent="."]
+z_index = -5
+
+[node name="DistantHills" type="Polygon2D" parent="SceneryBackdrop"]
+color = Color(0.16, 0.34, 0.42, 0.55)
+polygon = PackedVector2Array(-300, 500, -100, 320, 180, 400, 460, 270, 760, 370, 1080, 250, 1420, 380, 1800, 500)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="."]
+position = Vector2(620, 320)
+amount = 48
+lifetime = 6.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(720, 260)
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+position = Vector2(600, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("RectangleShape2D_floor")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor"]
+offset_left = -800.0
+offset_top = -32.0
+offset_right = 800.0
+offset_bottom = 32.0
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1180, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+
+[node name="UpperWall_Gate" type="StaticBody2D" parent="World"]
+position = Vector2(820.0, 140.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/UpperWall_Gate"]
+shape = SubResource("RectangleShape2D_UpperWall_Gate")
+
+[node name="WallRect" type="ColorRect" parent="World/UpperWall_Gate"]
+offset_left = -12.0
+offset_top = -240.0
+offset_right = 12.0
+offset_bottom = 240.0
+color = Color(0.14, 0.16, 0.22, 1)
+
+[node name="PlayerDaughter" parent="." instance=ExtResource("daughter")]
+position = Vector2(100, 500)
+
+[node name="PlayerFather" parent="." instance=ExtResource("father")]
+position = Vector2(180, 500)
+
+[node name="UpdraftCurrent" parent="." instance=ExtResource("updraft")]
+position = Vector2(420, 500)
+[node name="MillLedge" type="StaticBody2D" parent="World"]
+position = Vector2(580, 340)
+collision_mask = 0
+
+[node name="Col" type="CollisionShape2D" parent="World/MillLedge"]
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Rect" type="ColorRect" parent="World/MillLedge"]
+offset_left = -100.0
+offset_top = -12.0
+offset_right = 100.0
+offset_bottom = 12.0
+color = Color(0.24, 0.30, 0.38, 1)
+[node name="WindTurbine" parent="." instance=ExtResource("turbine")]
+position = Vector2(580, 328)
+target_gate = NodePath("../Gate")
+[node name="Gate" parent="." instance=ExtResource("gate")]
+position = Vector2(820, 500)
+
+[node name="ExitZone" parent="." instance=ExtResource("exit")]
+position = Vector2(1040, 500)
+
+[node name="CharacterLight" type="PointLight2D" parent="."]
+position = Vector2(180, 448)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.25
+
+[node name="ExitLight" type="PointLight2D" parent="."]
+position = Vector2(1040, 440)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.8
+
+[node name="PartyController" type="Node" parent="." node_paths=PackedStringArray("father", "daughter")]
+script = ExtResource("party")
+father = NodePath("../PlayerFather")
+daughter = NodePath("../PlayerDaughter")
+
+[node name="UndoManager" type="Node" parent="."]
+script = ExtResource("undo")
+
+[node name="AtmosphereController" type="Node" parent="." node_paths=PackedStringArray("canvas_modulate", "background_rect", "floor_rect", "ambient_particles", "exit_light", "character_light")]
+script = ExtResource("atmo")
+theme = ExtResource("theme")
+canvas_modulate = NodePath("../CanvasModulate")
+background_rect = NodePath("../Background")
+floor_rect = NodePath("../World/Floor/FloorRect")
+ambient_particles = NodePath("../AmbientParticles")
+exit_light = NodePath("../ExitLight")
+character_light = NodePath("../CharacterLight")
+
+[node name="SoundController" type="Node" parent="."]
+script = ExtResource("sound")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(200, 440)
+
+[node name="GameHUD" parent="." node_paths=PackedStringArray("party_controller") instance=ExtResource("hud")]
+party_controller = NodePath("../PartyController")
+
+

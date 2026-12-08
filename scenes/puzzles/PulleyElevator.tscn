@@ -1,0 +1,68 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/PulleyElevator.gd" id="1_pulley_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plat"]
+size = Vector2(120, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(112, 26)
+
+[node name="PulleyElevator" type="Node2D"]
+script = ExtResource("1_pulley_script")
+
+[node name="RopeLine" type="Line2D" parent="."]
+width = 3.0
+default_color = Color(0.55, 0.48, 0.42, 0.85)
+
+[node name="BeamTop" type="Polygon2D" parent="."]
+color = Color(0.2, 0.19, 0.25, 1)
+polygon = PackedVector2Array(-160, -200, 160, -200, 160, -186, -160, -186)
+
+[node name="PlatformA" type="AnimatableBody2D" parent="."]
+position = Vector2(-120, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformA"]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Visual" type="Polygon2D" parent="PlatformA"]
+color = Color(0.34, 0.31, 0.36, 1)
+polygon = PackedVector2Array(-60, 0, 60, 0, 54, 18, -54, 18)
+
+[node name="WeightSensorA" type="Area2D" parent="PlatformA"]
+collision_layer = 0
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformA/WeightSensorA"]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="PlatformB" type="AnimatableBody2D" parent="."]
+position = Vector2(120, 0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformB"]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_plat")
+
+[node name="Visual" type="Polygon2D" parent="PlatformB"]
+color = Color(0.34, 0.31, 0.36, 1)
+polygon = PackedVector2Array(-60, 0, 60, 0, 54, 18, -54, 18)
+
+[node name="WeightSensorB" type="Area2D" parent="PlatformB"]
+collision_layer = 0
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PlatformB/WeightSensorB"]
+position = Vector2(0, -13)
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="WeightLabel" type="Label" parent="."]
+offset_left = -100.0
+offset_top = -228.0
+offset_right = 100.0
+offset_bottom = -204.0
+text = "Sol: 0.0  |  Sağ: 0.0"
+horizontal_alignment = 1

@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/mechanics/TetherBridge.gd" id="1_tb_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tb"]
+size = Vector2(190, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tb_top"]
+size = Vector2(180, 24)
+
+[node name="TetherBridge" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_tb_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_tb")
+
+[node name="RopeLine" type="Line2D" parent="."]
+points = PackedVector2Array(-95, 0, 0, 26, 95, 0)
+width = 6.0
+default_color = Color(0.55, 0.52, 0.48, 0.45)
+
+[node name="TopDetect" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TopDetect"]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_tb_top")
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -56.0
+offset_top = 20.0
+offset_right = 56.0
+offset_bottom = 38.0
+theme_override_font_sizes/font_size = 11
+text = "Halat Gevşek"
+horizontal_alignment = 1

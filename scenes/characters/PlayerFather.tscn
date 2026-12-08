@@ -1,0 +1,79 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/characters/PlayerFather.gd" id="1_father_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_father_body"]
+size = Vector2(40, 88)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_father_interact"]
+size = Vector2(72, 60)
+
+[node name="PlayerFather" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 25
+script = ExtResource("1_father_script")
+move_speed = 175.0
+push_speed = 95.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_father_body")
+
+[node name="InteractionDetector" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 44
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionDetector"]
+position = Vector2(0, -44)
+shape = SubResource("RectangleShape2D_father_interact")
+
+[node name="Visuals" type="Node2D" parent="."]
+
+[node name="LeftLeg" type="Polygon2D" parent="Visuals"]
+color = Color(0.1, 0.12, 0.18, 1)
+polygon = PackedVector2Array(-12, -32, -3, -32, -4, -4, -1, 0, -13, 0, -12, -5)
+
+[node name="RightLeg" type="Polygon2D" parent="Visuals"]
+color = Color(0.13, 0.15, 0.22, 1)
+polygon = PackedVector2Array(3, -32, 12, -32, 11, -4, 15, 0, 3, 0, 4, -5)
+
+[node name="CoatBack" type="Polygon2D" parent="Visuals"]
+color = Color(0.14, 0.18, 0.26, 1)
+polygon = PackedVector2Array(-16, -82, -24, -22, -12, -20, -6, -82)
+
+[node name="TorsoCoat" type="Polygon2D" parent="Visuals"]
+color = Color(0.19, 0.24, 0.34, 1)
+polygon = PackedVector2Array(-16, -84, 14, -84, 18, -56, 15, -24, -17, -24, -19, -56)
+
+[node name="CoatHighlight" type="Polygon2D" parent="Visuals"]
+color = Color(0.36, 0.42, 0.54, 0.45)
+polygon = PackedVector2Array(-14, -84, 12, -84, 15, -68, -10, -72)
+
+[node name="ScarfTail" type="Polygon2D" parent="Visuals"]
+color = Color(0.7, 0.36, 0.24, 1)
+polygon = PackedVector2Array(-14, -82, -26, -66, -21, -54, -10, -74)
+
+[node name="ScarfCollar" type="Polygon2D" parent="Visuals"]
+color = Color(0.82, 0.46, 0.3, 1)
+polygon = PackedVector2Array(-15, -86, 13, -86, 15, -76, -16, -75)
+
+[node name="Head" type="Polygon2D" parent="Visuals"]
+color = Color(0.84, 0.71, 0.61, 1)
+polygon = PackedVector2Array(-8, -102, 8, -102, 11, -93, 9, -85, -8, -85, -10, -93)
+
+[node name="HairAndBeard" type="Polygon2D" parent="Visuals"]
+color = Color(0.15, 0.13, 0.18, 1)
+polygon = PackedVector2Array(-11, -95, -9, -105, 5, -106, 11, -99, 6, -98, -4, -97, -5, -85, 8, -85, 10, -90, 4, -89, -2, -91, -8, -90)
+
+[node name="Arm" type="Polygon2D" parent="Visuals"]
+color = Color(0.22, 0.28, 0.39, 1)
+polygon = PackedVector2Array(-4, -76, 6, -76, 12, -48, 4, -46, -4, -62)
+
+[node name="Hand" type="Polygon2D" parent="Visuals"]
+color = Color(0.82, 0.69, 0.59, 1)
+polygon = PackedVector2Array(4, -47, 12, -48, 13, -41, 5, -41)
+
+[node name="ActiveIndicator" type="Polygon2D" parent="Visuals"]
+position = Vector2(0, -120)
+color = Color(0.98, 0.84, 0.45, 0.95)
+polygon = PackedVector2Array(0, -7, 6, 0, 0, 7, -6, 0)

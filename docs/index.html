@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nilto: Father &amp; Daughter</title>
+  <style>
+    :root {
+      --bg: #0e131f;
+      --card: #161d2e;
+      --border: rgba(242, 199, 107, 0.25);
+      --gold: #f2c76b;
+      --text: #f4efe6;
+      --muted: #b7c2d6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #182238 0%, var(--bg) 65%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px;
+      flex: 1;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.4rem;
+      color: var(--text);
+    }
+    p.lead {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 620px;
+      margin: 0 auto;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .card:hover {
+      border-color: var(--gold);
+      transform: translateY(-2px);
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      color: var(--gold);
+    }
+    .card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+    footer {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">Atmospheric Puzzle Adventure</div>
+      <h1>Nilto: Father &amp; Daughter</h1>
+      <p class="lead">
+        Two hearts, one light. Guide a father and his daughter through 75 handcrafted levels across 3 atmospheric chapters.
+      </p>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="./support.html">
+        <h2>Support / Destek</h2>
+        <p>Get help, read gameplay tips, report bugs, or contact the developer.</p>
+      </a>
+      <a class="card" href="./privacy.html">
+        <h2>Privacy Policy / Gizlilik Politikası</h2>
+        <p>Learn how Nilto respects your privacy — zero tracking, zero ads, 100% offline progress.</p>
+      </a>
+    </div>
+  </div>
+  <footer>
+    &copy; 2026 Berk Emre Altan &mdash; Nilto: Father &amp; Daughter
+  </footer>
+</body>
+</html>

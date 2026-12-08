@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/Mechanism.gd" id="1_mech_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mech"]
+size = Vector2(56, 64)
+
+[node name="Mechanism" type="Area2D"]
+collision_layer = 32
+collision_mask = 6
+script = ExtResource("1_mech_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -32)
+shape = SubResource("RectangleShape2D_mech")
+
+[node name="PedestalBase" type="Polygon2D" parent="."]
+color = Color(0.19, 0.2, 0.26, 1)
+polygon = PackedVector2Array(-24, 0, 24, 0, 18, -18, -18, -18)
+
+[node name="PedestalTrim" type="Polygon2D" parent="."]
+color = Color(0.32, 0.34, 0.42, 0.65)
+polygon = PackedVector2Array(-18, -18, 18, -18, 16, -14, -16, -14)
+
+[node name="CoreCrystal" type="Polygon2D" parent="."]
+color = Color(0.28, 0.34, 0.44, 0.85)
+polygon = PackedVector2Array(0, -15, 6, -9, 0, -3, -6, -9)
+
+[node name="LeverPivot" type="Node2D" parent="."]
+position = Vector2(0, -18)
+rotation = -0.610865
+
+[node name="LeverArm" type="Polygon2D" parent="LeverPivot"]
+color = Color(0.38, 0.42, 0.5, 1)
+polygon = PackedVector2Array(-3, 0, 3, 0, 2, -36, -2, -36)
+
+[node name="LeverKnob" type="Polygon2D" parent="LeverPivot"]
+color = Color(0.35, 0.42, 0.52, 1)
+polygon = PackedVector2Array(-6, -36, 0, -44, 6, -36, 0, -30)
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -36.0
+offset_top = -76.0
+offset_right = 36.0
+offset_bottom = -64.0
+show_percentage = false
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -56.0
+offset_top = -102.0
+offset_right = 56.0
+offset_bottom = -78.0
+text = "Mekanizma"
+horizontal_alignment = 1

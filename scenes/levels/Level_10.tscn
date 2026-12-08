@@ -1,0 +1,256 @@
+[gd_scene load_steps=27 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/PuzzleLevelBase.gd" id="1_base_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerFather.tscn" id="2_father"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerDaughter.tscn" id="3_daughter"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/FragileFloor.tscn" id="4_fragile"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/MovablePlatform.tscn" id="5_platform"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/Mechanism.tscn" id="6_mech"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/PushableBlock.tscn" id="7_block"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/PressurePlate.tscn" id="8_plate"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/Gate.tscn" id="9_gate"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ExitZone.tscn" id="10_exit"]
+[ext_resource type="Script" path="res://scripts/puzzles/ResetZone.gd" id="11_reset"]
+[ext_resource type="Script" path="res://scripts/systems/PartyController.gd" id="12_party"]
+[ext_resource type="Script" path="res://scripts/systems/UndoManager.gd" id="13_undo"]
+[ext_resource type="Script" path="res://scripts/systems/AtmosphereController.gd" id="14_atmo"]
+[ext_resource type="Script" path="res://scripts/systems/SoundController.gd" id="15_sound"]
+[ext_resource type="Resource" path="res://resources/themes/AfternoonGold.tres" id="16_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="17_hud"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ResetZone.tscn" id="ext_reset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_left"]
+size = Vector2(560, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_main"]
+size = Vector2(1400, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_reset"]
+size = Vector2(360, 60)
+
+[sub_resource type="Gradient" id="Gradient_radial_light"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_radial_light"]
+gradient = SubResource("Gradient_radial_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Gate1Wall"]
+size = Vector2(24.0, 480.0)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_Gate2Wall"]
+size = Vector2(24.0, 480.0)
+[node name="Level_10" type="Node2D"]
+script = ExtResource("1_base_script")
+level_id = 10
+level_title = "Altın Saat Geçidi"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 2100.0
+offset_bottom = 800.0
+
+[node name="SceneryBackdrop" type="Node2D" parent="."]
+z_index = -5
+
+[node name="DistantHills" type="Polygon2D" parent="SceneryBackdrop"]
+color = Color(0.24, 0.18, 0.14, 0.55)
+polygon = PackedVector2Array(-300, 500, -80, 340, 260, 400, 600, 280, 960, 380, 1340, 260, 1740, 370, 2100, 500)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="."]
+position = Vector2(900, 320)
+amount = 52
+lifetime = 6.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(950, 260)
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor" type="StaticBody2D" parent="World"]
+position = Vector2(60, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor"]
+shape = SubResource("RectangleShape2D_floor_left")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor"]
+offset_left = -280.0
+offset_top = -32.0
+offset_right = 280.0
+offset_bottom = 32.0
+
+[node name="FloorStage23" type="StaticBody2D" parent="World"]
+position = Vector2(1320, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/FloorStage23"]
+shape = SubResource("RectangleShape2D_floor_main")
+
+[node name="FloorRect" type="ColorRect" parent="World/FloorStage23"]
+offset_left = -700.0
+offset_top = -32.0
+offset_right = 700.0
+offset_bottom = 32.0
+color = Color(0.24, 0.2, 0.17, 1)
+
+[node name="Gate1Wall" type="StaticBody2D" parent="World"]
+position = Vector2(1100.0, 140.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Gate1Wall"]
+shape = SubResource("RectangleShape2D_Gate1Wall")
+
+[node name="WallRect" type="ColorRect" parent="World/Gate1Wall"]
+offset_left = -12.0
+offset_top = -240.0
+offset_right = 12.0
+offset_bottom = 240.0
+color = Color(0.18, 0.15, 0.14, 1)
+
+[node name="LeverPillar" type="ColorRect" parent="World"]
+offset_left = 1300.0
+offset_top = 340.0
+offset_right = 1340.0
+offset_bottom = 500.0
+color = Color(0.2, 0.17, 0.15, 1)
+
+[node name="Gate2Wall" type="StaticBody2D" parent="World"]
+position = Vector2(1480.0, 140.0)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Gate2Wall"]
+shape = SubResource("RectangleShape2D_Gate2Wall")
+
+[node name="WallRect" type="ColorRect" parent="World/Gate2Wall"]
+offset_left = -12.0
+offset_top = -240.0
+offset_right = 12.0
+offset_bottom = 240.0
+color = Color(0.18, 0.15, 0.14, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1840, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="FragileFloor1" parent="." instance=ExtResource("4_fragile")]
+position = Vector2(410, 500)
+
+[node name="FragileFloor2" parent="." instance=ExtResource("4_fragile")]
+position = Vector2(550, 500)
+
+[node name="BridgePlatform" parent="." instance=ExtResource("5_platform")]
+position = Vector2(480, 310)
+activated_offset = Vector2(0, 202)
+platform_size = Vector2(280, 24)
+
+[node name="PitResetZone" type="Area2D" parent="."]
+position = Vector2(480, 620)
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("11_reset")
+respawn_position = Vector2(200, 490)
+only_daughter = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PitResetZone"]
+shape = SubResource("RectangleShape2D_reset")
+
+[node name="PlayerDaughter" parent="." instance=ExtResource("3_daughter")]
+position = Vector2(120, 500)
+
+[node name="PlayerFather" parent="." instance=ExtResource("2_father")]
+position = Vector2(210, 500)
+
+[node name="BridgeMechanism" parent="." instance=ExtResource("6_mech")]
+position = Vector2(700, 500)
+
+[node name="PushableBlock" parent="." instance=ExtResource("7_block")]
+position = Vector2(820, 500)
+
+[node name="HeavyPlate" parent="." instance=ExtResource("8_plate")]
+position = Vector2(960, 500)
+required_weight = 1.5
+
+[node name="Gate1" parent="." instance=ExtResource("9_gate")]
+position = Vector2(1100, 500)
+
+[node name="HighMechanism" parent="." instance=ExtResource("6_mech")]
+position = Vector2(1320, 388)
+
+[node name="Gate2" parent="." instance=ExtResource("9_gate")]
+position = Vector2(1480, 500)
+
+[node name="ExitZone" parent="." instance=ExtResource("10_exit")]
+position = Vector2(1660, 500)
+
+[node name="CharacterLight" type="PointLight2D" parent="."]
+position = Vector2(210, 448)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.25
+
+[node name="ExitLight" type="PointLight2D" parent="."]
+position = Vector2(1660, 440)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.8
+
+[node name="PartyController" type="Node" parent="." node_paths=PackedStringArray("father", "daughter")]
+script = ExtResource("12_party")
+father = NodePath("../PlayerFather")
+daughter = NodePath("../PlayerDaughter")
+
+[node name="UndoManager" type="Node" parent="."]
+script = ExtResource("13_undo")
+
+[node name="AtmosphereController" type="Node" parent="." node_paths=PackedStringArray("canvas_modulate", "background_rect", "floor_rect", "ambient_particles", "exit_light", "character_light")]
+script = ExtResource("14_atmo")
+theme = ExtResource("16_theme")
+canvas_modulate = NodePath("../CanvasModulate")
+background_rect = NodePath("../Background")
+floor_rect = NodePath("../World/Floor/FloorRect")
+ambient_particles = NodePath("../AmbientParticles")
+exit_light = NodePath("../ExitLight")
+character_light = NodePath("../CharacterLight")
+
+[node name="SoundController" type="Node" parent="."]
+script = ExtResource("15_sound")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(210, 440)
+
+[node name="GameHUD" parent="." node_paths=PackedStringArray("party_controller") instance=ExtResource("17_hud")]
+party_controller = NodePath("../PartyController")
+
+
+[node name="ResetZone" parent="." instance=ExtResource("ext_reset")]
+position = Vector2(480.0, 650)
+respawn_position = Vector2(140.0, 480)
+only_daughter = false
+
+[connection signal="activated" from="BridgeMechanism" to="BridgePlatform" method="activate"]
+[connection signal="pressed" from="HeavyPlate" to="Gate1" method="open"]
+[connection signal="released" from="HeavyPlate" to="Gate1" method="close"]
+[connection signal="activated" from="HighMechanism" to="Gate2" method="open"]

@@ -1,0 +1,143 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MobileHUD.gd" id="1_hud_script"]
+
+[node name="MobileHUD" type="CanvasLayer"]
+script = ExtResource("1_hud_script")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopLeft" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 180.0
+offset_bottom = 72.0
+
+[node name="UndoButton" type="Button" parent="Root/TopLeft"]
+custom_minimum_size = Vector2(136, 48)
+layout_mode = 2
+focus_mode = 0
+text = "↺ Geri Al"
+
+[node name="TopCenter" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -240.0
+offset_top = 18.0
+offset_right = 240.0
+offset_bottom = 78.0
+grow_horizontal = 2
+
+[node name="ActiveLabel" type="Label" parent="Root/TopCenter"]
+layout_mode = 2
+text = "Aktif: Baba"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Root/TopCenter"]
+modulate = Color(0.82, 0.84, 0.9, 0.85)
+layout_mode = 2
+text = "A/D veya ◀/▶: Hareket  |  W/↑/Boşluk: Zıpla  |  E: Etkileş  |  Q/Tab: Geçiş  |  Z: Geri Al"
+horizontal_alignment = 1
+
+[node name="BottomLeft" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -112.0
+offset_right = 228.0
+offset_bottom = -28.0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="LeftButton" type="Button" parent="Root/BottomLeft"]
+custom_minimum_size = Vector2(88, 84)
+layout_mode = 2
+focus_mode = 0
+text = "◀"
+
+[node name="RightButton" type="Button" parent="Root/BottomLeft"]
+custom_minimum_size = Vector2(88, 84)
+layout_mode = 2
+focus_mode = 0
+text = "▶"
+
+[node name="BottomRight" type="HBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -348.0
+offset_top = -112.0
+offset_right = -28.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/separation = 16
+
+[node name="SwitchButton" type="Button" parent="Root/BottomRight"]
+custom_minimum_size = Vector2(96, 84)
+layout_mode = 2
+focus_mode = 0
+text = "Geçiş:
+Kız"
+
+[node name="InteractButton" type="Button" parent="Root/BottomRight"]
+custom_minimum_size = Vector2(104, 84)
+layout_mode = 2
+focus_mode = 0
+disabled = true
+text = "Etkileş"
+
+[node name="JumpButton" type="Button" parent="Root/BottomRight"]
+custom_minimum_size = Vector2(88, 84)
+layout_mode = 2
+focus_mode = 0
+text = "▲
+Zıpla"
+
+[node name="CompletionPanel" type="PanelContainer" parent="Root"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -70.0
+offset_right = 160.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Root/CompletionPanel"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="Root/CompletionPanel/VBox"]
+layout_mode = 2
+text = "Bölüm Tamamlandı!
+Baba ve Kız birlikte çıkışa ulaştı."
+horizontal_alignment = 1
+
+[node name="RestartButton" type="Button" parent="Root/CompletionPanel/VBox"]
+custom_minimum_size = Vector2(160, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+focus_mode = 0
+text = "Tekrar Oyna"

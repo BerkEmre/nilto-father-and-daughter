@@ -1,0 +1,37 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/PressurePlate.gd" id="1_plate_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_plate"]
+size = Vector2(64, 16)
+
+[node name="PressurePlate" type="Area2D"]
+collision_layer = 32
+collision_mask = 14
+script = ExtResource("1_plate_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_plate")
+
+[node name="BasePlinth" type="Polygon2D" parent="."]
+color = Color(0.18, 0.18, 0.22, 1)
+polygon = PackedVector2Array(-36, -4, 36, -4, 38, 0, -38, 0)
+
+[node name="PlateTop" type="Node2D" parent="."]
+
+[node name="Slab" type="Polygon2D" parent="PlateTop"]
+color = Color(0.32, 0.31, 0.37, 1)
+polygon = PackedVector2Array(-30, -10, 30, -10, 32, -4, -32, -4)
+
+[node name="RuneInlay" type="Polygon2D" parent="PlateTop"]
+color = Color(0.32, 0.31, 0.37, 1)
+polygon = PackedVector2Array(-18, -10, 18, -10, 16, -7, -16, -7)
+
+[node name="WeightLabel" type="Label" parent="."]
+offset_left = -40.0
+offset_top = 4.0
+offset_right = 40.0
+offset_bottom = 27.0
+text = "0.0 / 1.5"
+horizontal_alignment = 1

@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/FearDarkZone.gd" id="1_fear_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fear"]
+size = Vector2(340, 160)
+
+[node name="FearDarkZone" type="Area2D"]
+collision_layer = 32
+collision_mask = 6
+script = ExtResource("1_fear_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_fear")
+
+[node name="ShadowOverlay" type="Polygon2D" parent="."]
+color = Color(0.03, 0.03, 0.06, 0.65)
+polygon = PackedVector2Array(-170, -160, 170, -160, 170, 0, -170, 0)
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -90.0
+offset_top = -188.0
+offset_right = 90.0
+offset_bottom = -164.0
+text = "Karanlık Bölge"
+horizontal_alignment = 1

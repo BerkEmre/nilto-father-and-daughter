@@ -1,0 +1,26 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mechanics/HiddenPlatform.gd" id="1_hp_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hp"]
+size = Vector2(140, 20)
+
+[node name="HiddenPlatform" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_hp_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 10)
+shape = SubResource("RectangleShape2D_hp")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.28, 0.42, 0.56, 0.14)
+polygon = PackedVector2Array(-70, 0, 70, 0, 64, 20, -64, 20)
+
+[node name="TimerBar" type="ProgressBar" parent="."]
+visible = false
+offset_left = -45.0
+offset_top = 24.0
+offset_right = 45.0
+offset_bottom = 34.0
+show_percentage = false

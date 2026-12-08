@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/FragileFloor.gd" id="1_frag_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frag"]
+size = Vector2(120, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_frag_detect"]
+size = Vector2(114, 16)
+
+[node name="FragileFloor" type="StaticBody2D"]
+collision_mask = 0
+script = ExtResource("1_frag_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 9)
+shape = SubResource("RectangleShape2D_frag")
+
+[node name="Visual" type="Polygon2D" parent="."]
+color = Color(0.66, 0.78, 0.88, 0.85)
+polygon = PackedVector2Array(-60, 0, 60, 0, 56, 18, 14, 14, -18, 18, -56, 15)
+
+[node name="WeightDetect" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WeightDetect"]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_frag_detect")

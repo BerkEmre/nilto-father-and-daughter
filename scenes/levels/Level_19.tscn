@@ -1,0 +1,196 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/levels/PuzzleLevelBase.gd" id="1_base_script"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerFather.tscn" id="2_father"]
+[ext_resource type="PackedScene" path="res://scenes/characters/PlayerDaughter.tscn" id="3_daughter"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/CrystalPad.tscn" id="4_crys"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/IceBridge.tscn" id="5_iceb"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ExitZone.tscn" id="6_exit"]
+[ext_resource type="Script" path="res://scripts/systems/PartyController.gd" id="7_party"]
+[ext_resource type="Script" path="res://scripts/systems/UndoManager.gd" id="8_undo"]
+[ext_resource type="Script" path="res://scripts/systems/AtmosphereController.gd" id="9_atmo"]
+[ext_resource type="Script" path="res://scripts/systems/SoundController.gd" id="10_sound"]
+[ext_resource type="Resource" path="res://resources/themes/WinterWave.tres" id="11_theme"]
+[ext_resource type="PackedScene" path="res://scenes/ui/GameHUD.tscn" id="12_hud"]
+[ext_resource type="PackedScene" path="res://scenes/puzzles/ResetZone.tscn" id="ext_reset"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_1"]
+size = Vector2(440, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_2"]
+size = Vector2(150, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_floor_3"]
+size = Vector2(420, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(40, 600)
+
+[sub_resource type="Gradient" id="Gradient_radial_light"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_radial_light"]
+gradient = SubResource("Gradient_radial_light")
+width = 256
+height = 256
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.5, 0)
+
+[node name="Level_19" type="Node2D"]
+script = ExtResource("1_base_script")
+level_id = 19
+level_title = "Sessiz Yankı"
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 1600.0
+offset_bottom = 800.0
+
+[node name="SceneryBackdrop" type="Node2D" parent="."]
+z_index = -5
+
+[node name="DistantHills" type="Polygon2D" parent="SceneryBackdrop"]
+color = Color(0.15, 0.2, 0.27, 0.7)
+polygon = PackedVector2Array(-300, 500, -140, 310, 120, 390, 360, 250, 640, 370, 920, 230, 1180, 350, 1480, 280, 1600, 500)
+
+[node name="AmbientParticles" type="CPUParticles2D" parent="."]
+position = Vector2(600, 320)
+amount = 52
+lifetime = 6.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(650, 260)
+scale_amount_min = 2.0
+scale_amount_max = 4.5
+
+[node name="World" type="Node2D" parent="."]
+
+[node name="Floor1" type="StaticBody2D" parent="World"]
+position = Vector2(200, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor1"]
+shape = SubResource("RectangleShape2D_floor_1")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor1"]
+offset_left = -220.0
+offset_top = -32.0
+offset_right = 220.0
+offset_bottom = 32.0
+color = Color(0.2, 0.24, 0.3, 1)
+
+[node name="Floor2" type="StaticBody2D" parent="World"]
+position = Vector2(655, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor2"]
+shape = SubResource("RectangleShape2D_floor_2")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor2"]
+offset_left = -75.0
+offset_top = -32.0
+offset_right = 75.0
+offset_bottom = 32.0
+color = Color(0.2, 0.24, 0.3, 1)
+
+[node name="Floor3" type="StaticBody2D" parent="World"]
+position = Vector2(1090, 532)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Floor3"]
+shape = SubResource("RectangleShape2D_floor_3")
+
+[node name="FloorRect" type="ColorRect" parent="World/Floor3"]
+offset_left = -210.0
+offset_top = -32.0
+offset_right = 210.0
+offset_bottom = 32.0
+color = Color(0.2, 0.24, 0.3, 1)
+
+[node name="LeftWall" type="StaticBody2D" parent="World"]
+position = Vector2(-20, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="World"]
+position = Vector2(1280, 260)
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="PlayerDaughter" parent="." instance=ExtResource("3_daughter")]
+position = Vector2(110, 500)
+
+[node name="PlayerFather" parent="." instance=ExtResource("2_father")]
+position = Vector2(200, 500)
+
+[node name="CrystalPad1" parent="." instance=ExtResource("4_crys")]
+position = Vector2(340, 500)
+
+[node name="IceBridge1" parent="." instance=ExtResource("5_iceb")]
+position = Vector2(500, 500)
+freeze_duration = 7.5
+
+[node name="CrystalPad2" parent="." instance=ExtResource("4_crys")]
+position = Vector2(655, 500)
+
+[node name="IceBridge2" parent="." instance=ExtResource("5_iceb")]
+position = Vector2(805, 500)
+freeze_duration = 7.5
+
+[node name="ExitZone" parent="." instance=ExtResource("6_exit")]
+position = Vector2(1080, 500)
+
+[node name="CharacterLight" type="PointLight2D" parent="."]
+position = Vector2(200, 448)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.25
+
+[node name="ExitLight" type="PointLight2D" parent="."]
+position = Vector2(1080, 440)
+texture = SubResource("GradientTexture2D_radial_light")
+texture_scale = 1.8
+
+[node name="PartyController" type="Node" parent="." node_paths=PackedStringArray("father", "daughter")]
+script = ExtResource("7_party")
+father = NodePath("../PlayerFather")
+daughter = NodePath("../PlayerDaughter")
+
+[node name="UndoManager" type="Node" parent="."]
+script = ExtResource("8_undo")
+
+[node name="AtmosphereController" type="Node" parent="." node_paths=PackedStringArray("canvas_modulate", "background_rect", "floor_rect", "ambient_particles", "exit_light", "character_light")]
+script = ExtResource("9_atmo")
+theme = ExtResource("11_theme")
+canvas_modulate = NodePath("../CanvasModulate")
+background_rect = NodePath("../Background")
+floor_rect = NodePath("../World/Floor1/FloorRect")
+ambient_particles = NodePath("../AmbientParticles")
+exit_light = NodePath("../ExitLight")
+character_light = NodePath("../CharacterLight")
+
+[node name="SoundController" type="Node" parent="."]
+script = ExtResource("10_sound")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(200, 440)
+
+[node name="GameHUD" parent="." node_paths=PackedStringArray("party_controller") instance=ExtResource("12_hud")]
+party_controller = NodePath("../PartyController")
+
+
+[node name="ResetZone" parent="." instance=ExtResource("ext_reset")]
+position = Vector2(650.0, 650)
+respawn_position = Vector2(140.0, 480)
+only_daughter = false
+
+[connection signal="crystal_activated" from="CrystalPad1" to="IceBridge1" method="freeze_temporarily"]
+[connection signal="crystal_activated" from="CrystalPad2" to="IceBridge2" method="freeze_temporarily"]

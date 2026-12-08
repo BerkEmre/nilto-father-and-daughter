@@ -1,0 +1,130 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/MainMenu.gd" id="1_menu_script"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu_script")
+
+[node name="SkyBackground" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08, 0.1, 0.16, 1)
+
+[node name="Artwork" type="Node2D" parent="."]
+
+[node name="HorizonGlow" type="Polygon2D" parent="Artwork"]
+color = Color(0.86, 0.56, 0.38, 0.16)
+polygon = PackedVector2Array(0, 380, 1280, 380, 1280, 720, 0, 720)
+
+[node name="DistantHills" type="Polygon2D" parent="Artwork"]
+color = Color(0.11, 0.13, 0.2, 0.9)
+polygon = PackedVector2Array(0, 720, 0, 510, 240, 440, 520, 520, 820, 430, 1080, 490, 1280, 440, 1280, 720)
+
+[node name="GroundSilhouette" type="Polygon2D" parent="Artwork"]
+color = Color(0.05, 0.06, 0.1, 1)
+polygon = PackedVector2Array(0, 610, 1280, 610, 1280, 720, 0, 720)
+
+[node name="FatherSilhouette" type="Polygon2D" parent="Artwork"]
+position = Vector2(210, 610)
+color = Color(0.06, 0.07, 0.12, 1)
+polygon = PackedVector2Array(-18, 0, -16, -94, -8, -112, 8, -112, 14, -94, 20, -24, 14, 0)
+
+[node name="DaughterSilhouette" type="Polygon2D" parent="Artwork"]
+position = Vector2(256, 610)
+color = Color(0.76, 0.38, 0.34, 0.85)
+polygon = PackedVector2Array(-12, 0, -9, -52, 0, -64, 9, -52, 12, 0)
+
+[node name="MistParticles" type="CPUParticles2D" parent="Artwork"]
+position = Vector2(640, 380)
+amount = 44
+lifetime = 7.0
+preprocess = 3.0
+emission_shape = 3
+emission_rect_extents = Vector2(680, 300)
+gravity = Vector2(10, -6)
+scale_amount_min = 2.0
+scale_amount_max = 5.0
+color = Color(0.95, 0.86, 0.72, 0.35)
+
+[node name="CenterContainer" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 54
+text = "NİLTO"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBox"]
+modulate = Color(0.84, 0.82, 0.88, 0.85)
+layout_mode = 2
+text = "Baba ve Kızın Sessiz Yolculuğu"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 12)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="CenterContainer/VBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+focus_mode = 0
+text = "▶  1"
+
+[node name="SecondaryRow" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="TutorialButton" type="Button" parent="CenterContainer/VBox/SecondaryRow"]
+custom_minimum_size = Vector2(153, 58)
+layout_mode = 2
+focus_mode = 0
+text = "?"
+
+[node name="LevelsButton" type="Button" parent="CenterContainer/VBox/SecondaryRow"]
+custom_minimum_size = Vector2(153, 58)
+layout_mode = 2
+focus_mode = 0
+text = "⊞"
+
+[node name="AudioRow" type="HBoxContainer" parent="CenterContainer/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="MusicButton" type="Button" parent="CenterContainer/VBox/AudioRow"]
+custom_minimum_size = Vector2(153, 46)
+layout_mode = 2
+focus_mode = 0
+
+[node name="SfxButton" type="Button" parent="CenterContainer/VBox/AudioRow"]
+custom_minimum_size = Vector2(153, 46)
+layout_mode = 2
+focus_mode = 0
+
+[node name="ProgressLabel" type="Label" parent="CenterContainer/VBox"]
+modulate = Color(0.75, 0.78, 0.86, 0.85)
+layout_mode = 2
+text = "★ 0 / 20"
+horizontal_alignment = 1

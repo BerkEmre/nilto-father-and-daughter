@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LevelTheme.gd" id="1_theme_script"]
+
+[resource]
+script = ExtResource("1_theme_script")
+theme_name = "Öğleden Sonra Altını"
+background_color = Color(0.19, 0.14, 0.12, 1)
+floor_color = Color(0.25, 0.19, 0.16, 1)
+canvas_modulate_initial = Color(0.82, 0.74, 0.66, 1)
+canvas_modulate_progress = Color(0.94, 0.87, 0.76, 1)
+canvas_modulate_solved = Color(1, 0.95, 0.84, 1)
+light_color = Color(1, 0.82, 0.48, 1)
+light_energy = 1.25
+particle_color = Color(1, 0.9, 0.65, 0.45)
+particle_gravity = Vector2(6, -8)
+particle_amount = 34
+kalimba_root_hz = 587.33

@@ -1,0 +1,39 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/ExitZone.gd" id="1_exit_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(96, 120)
+
+[node name="ExitZone" type="Area2D"]
+collision_layer = 32
+collision_mask = 6
+script = ExtResource("1_exit_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -60)
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="OuterArch" type="Polygon2D" parent="."]
+color = Color(0.18, 0.17, 0.23, 1)
+polygon = PackedVector2Array(-54, 0, -54, -96, -38, -120, -14, -132, 14, -132, 38, -120, 54, -96, 54, 0, 42, 0, 42, -92, 28, -112, 0, -120, -28, -112, -42, -92, -42, 0)
+
+[node name="InnerGlow" type="Polygon2D" parent="."]
+color = Color(0.95, 0.85, 0.45, 0.12)
+polygon = PackedVector2Array(-42, 0, -42, -92, -28, -112, 0, -120, 28, -112, 42, -92, 42, 0)
+
+[node name="LanternCord" type="Polygon2D" parent="."]
+color = Color(0.24, 0.22, 0.26, 1)
+polygon = PackedVector2Array(-1, -120, 1, -120, 1, -96, -1, -96)
+
+[node name="LanternBody" type="Polygon2D" parent="."]
+color = Color(0.98, 0.84, 0.48, 0.9)
+polygon = PackedVector2Array(-7, -96, 7, -96, 9, -82, 0, -76, -9, -82)
+
+[node name="StatusLabel" type="Label" parent="."]
+offset_left = -64.0
+offset_top = -158.0
+offset_right = 64.0
+offset_bottom = -134.0
+text = "Çıkış (0/2)"
+horizontal_alignment = 1

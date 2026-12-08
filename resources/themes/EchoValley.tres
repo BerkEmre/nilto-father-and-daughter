@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LevelTheme.gd" id="1_theme_script"]
+
+[resource]
+script = ExtResource("1_theme_script")
+theme_name = "Yankı Vadisi"
+background_color = Color(0.05, 0.08, 0.18, 1)
+floor_color = Color(0.11, 0.15, 0.24, 1)
+canvas_modulate_initial = Color(0.40, 0.45, 0.66, 1)
+canvas_modulate_progress = Color(0.58, 0.64, 0.82, 1)
+canvas_modulate_solved = Color(0.86, 0.90, 0.96, 1)
+light_color = Color(1.0, 0.68, 0.32, 1)
+light_energy = 1.55
+particle_color = Color(0.38, 0.95, 0.64, 0.70)
+particle_gravity = Vector2(10, -12)
+particle_amount = 50
+kalimba_root_hz = 440.0

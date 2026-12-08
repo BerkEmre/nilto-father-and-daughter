@@ -1,0 +1,33 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/mechanics/UpdraftCurrent.gd" id="1_uc_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uc"]
+size = Vector2(96, 260)
+
+[node name="UpdraftCurrent" type="Area2D"]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_uc_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -130)
+shape = SubResource("RectangleShape2D_uc")
+
+[node name="ColumnRect" type="ColorRect" parent="."]
+offset_left = -48.0
+offset_top = -260.0
+offset_right = 48.0
+color = Color(0.55, 0.94, 0.96, 0.24)
+
+[node name="WindParticles" type="CPUParticles2D" parent="."]
+position = Vector2(0, -16)
+amount = 22
+lifetime = 1.4
+preprocess = 0.8
+emission_shape = 3
+emission_rect_extents = Vector2(40, 8)
+gravity = Vector2(0, -240)
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color = Color(0.84, 0.98, 1.0, 0.7)

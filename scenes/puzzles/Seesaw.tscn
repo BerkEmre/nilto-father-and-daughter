@@ -1,0 +1,54 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/Seesaw.gd" id="1_seesaw_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_beam"]
+size = Vector2(280, 18)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sensor"]
+size = Vector2(128, 36)
+
+[node name="Seesaw" type="Node2D"]
+script = ExtResource("1_seesaw_script")
+
+[node name="Fulcrum" type="Polygon2D" parent="."]
+color = Color(0.25, 0.27, 0.33, 1)
+polygon = PackedVector2Array(-20, 44, 20, 44, 0, 0)
+
+[node name="Beam" type="AnimatableBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beam"]
+shape = SubResource("RectangleShape2D_beam")
+
+[node name="PlankVisual" type="Polygon2D" parent="Beam"]
+color = Color(0.48, 0.36, 0.25, 1)
+polygon = PackedVector2Array(-140, -9, 140, -9, 140, 9, -140, 9)
+
+[node name="PivotPin" type="Polygon2D" parent="Beam"]
+color = Color(0.85, 0.72, 0.42, 1)
+polygon = PackedVector2Array(-5, -5, 5, -5, 5, 5, -5, 5)
+
+[node name="LeftSensor" type="Area2D" parent="Beam"]
+position = Vector2(-72, -24)
+collision_layer = 0
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beam/LeftSensor"]
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="RightSensor" type="Area2D" parent="Beam"]
+position = Vector2(72, -24)
+collision_layer = 0
+collision_mask = 14
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Beam/RightSensor"]
+shape = SubResource("RectangleShape2D_sensor")
+
+[node name="BalanceLabel" type="Label" parent="."]
+offset_left = -50.0
+offset_top = 48.0
+offset_right = 50.0
+offset_bottom = 72.0
+text = "0.0  |  0.0"
+horizontal_alignment = 1

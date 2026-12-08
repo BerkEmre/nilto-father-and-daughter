@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="LevelTheme" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/LevelTheme.gd" id="1_theme_script"]
+
+[resource]
+script = ExtResource("1_theme_script")
+theme_name = "Ateşböceği Korusu"
+background_color = Color(0.05, 0.07, 0.16, 1)
+floor_color = Color(0.10, 0.14, 0.22, 1)
+canvas_modulate_initial = Color(0.42, 0.46, 0.68, 1)
+canvas_modulate_progress = Color(0.56, 0.62, 0.80, 1)
+canvas_modulate_solved = Color(0.84, 0.88, 0.94, 1)
+light_color = Color(1.0, 0.64, 0.28, 1)
+light_energy = 1.6
+particle_color = Color(0.32, 0.92, 0.56, 0.72)
+particle_gravity = Vector2(6, -14)
+particle_amount = 48
+kalimba_root_hz = 392.0

@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/puzzles/CrystalPad.gd" id="1_crys_script"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_crys"]
+size = Vector2(44, 24)
+
+[node name="CrystalPad" type="Area2D"]
+collision_layer = 32
+collision_mask = 4
+script = ExtResource("1_crys_script")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -12)
+shape = SubResource("RectangleShape2D_crys")
+
+[node name="Crystal" type="Polygon2D" parent="."]
+color = Color(0.42, 0.7, 0.88, 0.85)
+polygon = PackedVector2Array(-18, 0, -10, -16, 0, -22, 10, -16, 18, 0)
